@@ -1,0 +1,4 @@
+build/
+site/
+cmake-build-*/
+.DS_Store
