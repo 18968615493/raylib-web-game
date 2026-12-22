@@ -10,6 +10,7 @@ permissions:
   pages: write
   id-token: write
 
+# 只允许一个 Pages 部署同时进行,但不取消正在运行的部署
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -27,7 +28,19 @@ jobs:
           version: 3.1.64
 
       - name: Configure (Emscripten toolchain)
-        run: emcmake cmake -B build -DCMAKE_BUILD_TYPE=Release
+        run: |
+          set -o pipefail
+          cmake --version
+          emcc --version
+          emcmake cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 2>&1 | tee configure.log
+
+      - name: Show configure log on failure
+        if: failure()
+        run: |
+          echo '### Configure failed' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -n 80 configure.log >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build WebAssembly
         run: cmake --build build --parallel
