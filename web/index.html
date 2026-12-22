@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>raylib Web Demo</title>
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; background: #121626; overflow: hidden; }
+        body { display: flex; align-items: center; justify-content: center; }
+        canvas { display: block; image-rendering: pixelated; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas" tabindex="0"></canvas>
+    <script>
+        // Emscripten Module 配置:指定 canvas 并在加载完成后自动聚焦以接收键盘输入
+        var Module = {
+            canvas: document.getElementById('canvas'),
+            onRuntimeInitialized: function () {
+                document.getElementById('canvas').focus();
+            }
+        };
+    </script>
+    {{{ SCRIPT }}}
+</body>
+</html>
