@@ -32,7 +32,7 @@ jobs:
           set -o pipefail
           cmake --version
           emcc --version
-          emcmake cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 2>&1 | tee configure.log
+          emcmake cmake -B build -DCMAKE_BUILD_TYPE=Release -DPLATFORM=Web -DCMAKE_POLICY_VERSION_MINIMUM=3.5 2>&1 | tee configure.log
 
       - name: Show configure log on failure
         if: failure()
